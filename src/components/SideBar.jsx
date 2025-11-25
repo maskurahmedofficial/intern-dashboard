@@ -60,11 +60,14 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="w-62 h-screen bg-white/70 backdrop-blur-xl shadow-sm p-5 flex flex-col">
+    <aside className="h-full md:h-screen w-full md:w-[260px] bg-[#f1f3f8] p-5 flex flex-col shadow-[10px_10px_30px_rgba(209,213,223,0.9),-10px_-10px_30px_rgba(255,255,255,0.9)] overflow-y-auto">
       {/* Logo */}
       <div className="flex items-center gap-3 mb-8">
-        <img src="/favicon.png" className="w-8 h-8 object-contain" />
-        <h1 className="font-semibold text-xl">Frox</h1>
+        <img
+          src="/favicon.png"
+          className="w-10 h-10 rounded-xl object-contain shadow-[5px_5px_12px_rgba(189,195,211,0.6),-5px_-5px_12px_rgba(255,255,255,0.9)]"
+        />
+        <h1 className="font-semibold text-xl text-gray-700">Frox</h1>
       </div>
 
       {/* Menu */}
@@ -74,11 +77,11 @@ export default function Sidebar() {
             key={item.id}
             href={item.href}
             onClick={() => setActive(item.id)}
-            className={`flex items-center gap-3 w-full px-4 py-2 rounded-lg transition
+            className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl transition
               ${
                 active === item.id
-                  ? "bg-purple-200 text-purple-700 font-semibold"
-                  : "text-gray-600 hover:bg-gray-100"
+                  ? "bg-white text-indigo-600 font-semibold shadow-[inset_6px_6px_14px_rgba(200,205,217,0.9),inset_-6px_-6px_14px_rgba(255,255,255,0.9)]"
+                  : "text-gray-600 hover:shadow-[6px_6px_14px_rgba(200,205,217,0.5),-6px_-6px_14px_rgba(255,255,255,0.9)] bg-[#f1f3f8]"
               }`}
           >
             {item.icon}
@@ -95,10 +98,13 @@ export default function Sidebar() {
 
         <div className="space-y-2">
           {categories.map((cat) => (
-            <div key={cat.label} className="flex justify-between text-gray-700">
+            <div
+              key={cat.label}
+              className="flex justify-between items-center text-gray-700 px-3 py-2 rounded-xl bg-[#f1f3f8] shadow-[inset_4px_4px_10px_rgba(200,205,217,0.8),inset_-4px_-4px_10px_rgba(255,255,255,0.9)]"
+            >
               {cat.label}
               <span
-                className={`w-5 h-5 text-center flex items-center justify-center text-xs rounded-full ${cat.color}`}
+                className={`w-6 h-6 text-center flex items-center justify-center text-xs rounded-full text-white ${cat.color}`}
               >
                 5
               </span>
@@ -106,7 +112,7 @@ export default function Sidebar() {
           ))}
         </div>
 
-        <button className="flex items-center gap-2 text-purple-600 mt-3 text-sm hover:underline">
+        <button className="flex items-center gap-2 text-indigo-600 mt-3 text-sm hover:underline">
           <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M8 1v14M1 8h14" />
           </svg>
@@ -125,7 +131,7 @@ export default function Sidebar() {
             <img
               key={i}
               src="/favicon.png"
-              className="w-9 h-9 rounded-full border shadow-sm"
+              className="w-9 h-9 rounded-full border shadow-[4px_4px_10px_rgba(189,195,211,0.7),-4px_-4px_10px_rgba(255,255,255,0.9)] bg-[#f1f3f8]"
             />
           ))}
         </div>

@@ -21,23 +21,25 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="flex bg-[#F7F8FC]">
+      <body className="bg-[#F7F8FC]">
 
-        <div className="w-[260px] h-screen fixed left-0 top-0 bg-white">
-          <SideBar />
-        </div>
-
-        <div className="ml-[260px] flex-1 flex flex-col">
-
-          {/* HEADER (fixed top) */}
-          <div className="h-[50px] fixed top-0 left-[260px] right-0 bg-white  z-20">
-            <Header />
+        <div className="md:flex">
+          <div className="hidden md:block w-[260px] h-screen fixed left-0 top-0 bg-white">
+            <SideBar />
           </div>
 
-          <main className="mt-[70px] p-6 min-h-screen">
-            {children}
-          </main>
+          <div className="md:ml-[260px] flex-1 flex flex-col">
 
+            {/* HEADER (fixed top) */}
+            <div className="h-[50px] fixed top-0 left-0 md:left-[260px] right-0 bg-white  z-20">
+              <Header />
+            </div>
+
+            <main className="mt-[70px] p-6 min-h-screen">
+              {children}
+            </main>
+
+          </div>
         </div>
         
       </body>
