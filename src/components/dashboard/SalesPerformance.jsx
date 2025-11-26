@@ -93,7 +93,10 @@ const SalesArea = ({ layers = STATUS_OPTIONS[0].layers }) => {
           className="absolute inset-0 transition-[clip-path] duration-700 ease-in-out"
           style={{
             backgroundImage: `linear-gradient(90deg, ${layer.colors.join(", ")})`,
+            backgroundSize: "200% 200%",
             clipPath: `polygon(${layer.shape})`,
+            opacity: 0,
+            animation: `areaRise 0.9s ease forwards ${idx * 120}ms, gradientFlow 8s ease-in-out infinite alternate`,
           }}
         />
       ))}
@@ -145,7 +148,7 @@ const SalesPerformance = () => {
           </div>
         </div>
       </div>
-      <SalesArea layers={selected.layers} />
+      <SalesArea key={activeStatus} layers={selected.layers} />
       <div className="mt-4 flex items-center justify-between text-xs text-gray-500">
         {["Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map(
           (month) => (

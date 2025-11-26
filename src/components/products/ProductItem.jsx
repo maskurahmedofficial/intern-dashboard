@@ -1,5 +1,6 @@
 import { FaStar } from "react-icons/fa";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { neoRaised } from "../dashboard/neoStyles";
 
 const columnsTemplate =
@@ -16,10 +17,13 @@ const ProductItem = ({
   rating = 0,
   sold,
 }) => {
+  const router = useRouter();
+
   return (
     <div
-      className={`grid items-center gap-3 rounded-2xl px-4 py-3 ${neoRaised}`}
+      className={`grid items-center gap-3 rounded-2xl px-4 py-3 ${neoRaised} cursor-pointer transition hover:shadow-[10px_10px_20px_rgba(15,23,42,0.1)]`}
       style={{ gridTemplateColumns: columnsTemplate }}
+      onClick={() => router.push(`/products/${sku}`)}
     >
       <div className={`flex h-20 w-16 items-center justify-center rounded-xl ${neoRaised}`}>
         <Image

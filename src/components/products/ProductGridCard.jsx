@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FaStar } from "react-icons/fa";
+import { useRouter } from "next/navigation";
 import { neoCard, neoRaised } from "../dashboard/neoStyles";
 
 const ProductGridCard = ({
@@ -13,8 +14,12 @@ const ProductGridCard = ({
   rating = 0,
   sold,
 }) => {
+  const router = useRouter();
   return (
-    <div className={`rounded-2xl p-4 flex flex-col gap-3 ${neoCard}`}>
+    <div
+      className={`rounded-2xl p-4 flex flex-col gap-3 ${neoCard} cursor-pointer transition hover:shadow-[12px_12px_24px_rgba(15,23,42,0.08)]`}
+      onClick={() => router.push(`/products/${sku}`)}
+    >
       <div className="flex items-center justify-between text-xs text-slate-500">
         <span className="font-semibold">{sku}</span>
         <span className="flex items-center gap-2 text-slate-600">
