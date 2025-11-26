@@ -57,11 +57,7 @@ body {
   border-color: #1f2937 !important;
 }
 
-.dark .shadow-\[6px_6px_14px_rgba\(200\,205\,217\,0\.55\)\,-6px_-6px_14px_rgba\(255\,255\,255\,0\.95\)\],
-.dark .shadow-\[6px_6px_16px_rgba\(200\,205\,217\,0\.6\)\,-6px_-6px_16px_rgba\(255\,255\,255\,0\.96\)\],
-.dark .shadow-\[8px_8px_20px_rgba\(200\,205\,217\,0\.6\)\,-8px_-8px_20px_rgba\(255\,255\,255\,0\.95\)\] {
-  box-shadow: 8px 8px 20px rgba(15, 23, 42, 0.55), -8px -8px 20px rgba(30, 41, 59, 0.7) !important;
-}
+/* dark-mode overrides for text/borders handled above; component-specific shadows handled via utility classes */
 
 @keyframes areaRise {
   0% {

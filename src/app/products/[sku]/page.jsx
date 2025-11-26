@@ -1,9 +1,10 @@
-"use client";
+// "use client";
 
 import ProductDetails from "@/components/products/ProductDetails";
 
-const ProductDetailsPage = ({ params }) => {
-  const sku = params.sku;
+const ProductDetailsPage = async ({ params }) => {
+  const id = await params;
+  const sku = id?.sku
   return <ProductDetails product={{ sku }} />;
 };
 

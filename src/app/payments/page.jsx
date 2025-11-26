@@ -1,11 +1,9 @@
-import React from 'react'
+"use client";
 
-const page = () => {
-  return (
-    <div>
-      payment
-    </div>
-  )
-}
+import PaymentPanel from "@/components/payments/PaymentPanel";
 
-export default page
+const PaymentsPage = () => {
+  return <PaymentPanel />;
+};
+
+export default PaymentsPage;

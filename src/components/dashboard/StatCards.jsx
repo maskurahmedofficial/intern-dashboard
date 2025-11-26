@@ -47,7 +47,7 @@ const StatCards = () => {
       {metricCards.map((card) => (
         <div
           key={card.title}
-          className={`${neoCard} p-5 flex justify-between`}
+          className={`${neoCard} p-5 flex justify-between `}
         >
           <div className="space-y-1">
             <p className="text-xs uppercase tracking-wide text-gray-400">

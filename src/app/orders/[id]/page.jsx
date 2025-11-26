@@ -1,4 +1,4 @@
-"use client";
+// "use client";
 
 import Link from "next/link";
 import { FiChevronRight, FiPrinter, FiSave, FiCalendar } from "react-icons/fi";
@@ -25,8 +25,9 @@ const DetailCard = ({ title, children, actionLabel }) => (
   </div>
 );
 
-const OrderDetailsPage = ({ params }) => {
-  const orderId = params.id?.split("-")?.[0] || "N/A";
+const OrderDetailsPage = async ({ params }) => {
+  const Id = await params
+ const orderId = Id?.id
 
   return (
     <section className="space-y-5 text-gray-800">
