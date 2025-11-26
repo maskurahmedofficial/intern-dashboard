@@ -1,5 +1,6 @@
 import { FiChevronDown } from "react-icons/fi";
 import ProductItem from "./ProductItem";
+import { neoCard, neoRaised } from "../dashboard/neoStyles";
 
 const columnsTemplate =
   "110px 2fr 120px 110px 130px 90px 120px 120px 40px";
@@ -18,9 +19,9 @@ const headers = [
 
 const ProductList = ({ products }) => {
   return (
-    <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+    <div className={`overflow-hidden rounded-3xl ${neoCard}`}>
       <div
-        className="grid items-center bg-slate-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-500 border-b border-slate-200"
+        className={`grid items-center px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-500 ${neoRaised}`}
         style={{ gridTemplateColumns: columnsTemplate }}
       >
         {headers.map((label, idx) => (

@@ -25,7 +25,7 @@ const MarketOverview = () => {
         <p className="text-xs uppercase tracking-wide text-gray-400">
           Market Overview
         </p>
-        <div className={`p-2 rounded-full ${neoRaised}`}>
+        <div className={`p-2 rounded-full cursor-pointer ${neoRaised}`}>
           <FiMoreVertical className="text-gray-500" />
         </div>
       </div>

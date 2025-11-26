@@ -72,7 +72,7 @@ const RecentPurchases = () => {
     <div className={`${neoCard} p-5`}>
       <div className="flex items-center justify-between">
         <p className="text-xs uppercase tracking-wide text-gray-400">Recent Purchases</p>
-        <div className={`p-2 rounded-full ${neoRaised}`}>
+        <div className={`p-2 rounded-full cursor-pointer ${neoRaised}`}>
           <FiMoreVertical className="text-gray-500" />
         </div>
       </div>
@@ -111,7 +111,7 @@ const RecentPurchases = () => {
                 </td>
                 <td className="py-3 pr-6 font-semibold">{row.amount}</td>
                 <td className="py-3 text-right text-gray-400">
-                  <div className={`inline-flex p-2 rounded-full ${neoRaised}`}>
+                  <div className={`inline-flex p-2 rounded-full cursor-pointer ${neoRaised}`}>
                     <FiMoreVertical />
                   </div>
                 </td>

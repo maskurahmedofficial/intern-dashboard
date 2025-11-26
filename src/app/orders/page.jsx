@@ -1,11 +1,9 @@
-import React from 'react'
+"use client";
 
-const page = () => {
-  return (
-    <div>
-      order
-    </div>
-  )
-}
+import OrdersList from "@/components/orders/OrdersList";
 
-export default page
+const OrdersPage = () => {
+  return <OrdersList />;
+};
+
+export default OrdersPage;

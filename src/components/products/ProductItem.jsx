@@ -1,5 +1,6 @@
 import { FaStar } from "react-icons/fa";
 import Image from "next/image";
+import { neoRaised } from "../dashboard/neoStyles";
 
 const columnsTemplate =
   "110px 2fr 120px 110px 130px 90px 120px 120px 40px";
@@ -17,10 +18,10 @@ const ProductItem = ({
 }) => {
   return (
     <div
-      className="grid items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm"
+      className={`grid items-center gap-3 rounded-2xl px-4 py-3 ${neoRaised}`}
       style={{ gridTemplateColumns: columnsTemplate }}
     >
-      <div className="flex h-20 w-16 items-center justify-center rounded-xl border border-slate-200 bg-white">
+      <div className={`flex h-20 w-16 items-center justify-center rounded-xl ${neoRaised}`}>
         <Image
           src={image}
           alt={name}

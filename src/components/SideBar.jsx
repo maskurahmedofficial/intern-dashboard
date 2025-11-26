@@ -77,7 +77,7 @@ export default function Sidebar() {
             key={item.id}
             href={item.href}
             onClick={() => setActive(item.id)}
-            className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl transition
+            className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl transition cursor-pointer
               ${
                 active === item.id
                   ? "bg-white text-indigo-600 font-semibold shadow-[inset_6px_6px_14px_rgba(200,205,217,0.9),inset_-6px_-6px_14px_rgba(255,255,255,0.9)]"
@@ -112,7 +112,7 @@ export default function Sidebar() {
           ))}
         </div>
 
-        <button className="flex items-center gap-2 text-indigo-600 mt-3 text-sm hover:underline">
+        <button className="flex items-center gap-2 text-indigo-600 mt-3 text-sm hover:underline cursor-pointer">
           <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M8 1v14M1 8h14" />
           </svg>

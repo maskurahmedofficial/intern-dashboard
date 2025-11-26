@@ -2,6 +2,7 @@
 
 import { FiHome, FiChevronRight } from "react-icons/fi";
 import { MdOutlineViewList, MdOutlineGridView } from "react-icons/md";
+import { neoCard, neoInset, neoRaised } from "../dashboard/neoStyles";
 
 const viewButtons = [
   { id: "list", label: "List", icon: <MdOutlineViewList size={18} /> },
@@ -22,7 +23,7 @@ const ProductsHeader = ({ viewMode, onChangeView }) => {
           <span className="text-indigo-600 font-medium">All Products</span>
         </div>
       </div>
-      <div className="flex overflow-hidden rounded-full border border-slate-200 bg-slate-100">
+      <div className={`flex overflow-hidden rounded-full ${neoCard}`}>
         {viewButtons.map((btn) => {
           const active = viewMode === btn.id;
           return (
@@ -30,9 +31,7 @@ const ProductsHeader = ({ viewMode, onChangeView }) => {
               key={btn.id}
               onClick={() => onChangeView(btn.id)}
               className={`flex items-center gap-2 px-4 py-2 text-sm font-medium transition cursor-pointer ${
-                active
-                  ? "bg-indigo-500 text-white shadow-sm"
-                  : "text-slate-600 hover:bg-white"
+                active ? `${neoInset} text-indigo-600` : `${neoRaised} text-slate-600 hover:shadow-[8px_8px_18px_rgba(200,205,217,0.55),-8px_-8px_18px_rgba(255,255,255,0.96)]`
               }`}
             >
               {btn.icon}

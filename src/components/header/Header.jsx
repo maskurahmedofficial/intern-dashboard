@@ -1,13 +1,13 @@
 "use client";
-import Image from "next/image";
-import { useState } from "react";
-import { FiSearch, FiChevronDown, FiBell, FiMessageCircle } from "react-icons/fi";
+import { FiSearch, FiChevronDown } from "react-icons/fi";
+import myImg from "../../../public/maskur.png";
+import ProfileMenu from "./ProfileMenu";
+import NotificationMenu from "./NotificationMenu";
+import MessageMenu from "./MessageMenu";
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <nav className="w-full px-6 py-3 flex items-center justify-between bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)]">
+    <nav className="relative w-full px-6 py-3 flex items-center justify-between bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)]">
       {/* Left Section */}
       <div className="flex items-center gap-6">
 
@@ -24,7 +24,6 @@ export default function Header() {
         {/* Browse Dropdown */}
         <div
           className="flex items-center gap-1 cursor-pointer select-none"
-          onClick={() => setOpen(!open)}
         >
           <span className="text-gray-600 font-medium">Browse</span>
           <FiChevronDown size={16} className="text-gray-500" />
@@ -34,25 +33,11 @@ export default function Header() {
       {/* Right Section */}
       <div className="flex items-center gap-6">
 
-        {/* Chat Icon */}
-        <div className="relative cursor-pointer p-2 rounded-full bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)]">
-          <FiMessageCircle size={20} className="text-gray-600" />
-          <span className="absolute -top-1 -right-1 w-2 h-2 bg-pink-400 rounded-full"></span>
-        </div>
+        <MessageMenu />
 
-        {/* Notification Icon */}
-        <div className="relative cursor-pointer p-2 rounded-full bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)]">
-          <FiBell size={20} className="text-gray-600" />
-          <span className="absolute -top-1 -right-1 w-2 h-2 bg-pink-400 rounded-full"></span>
-        </div>
+        <NotificationMenu />
 
-        <Image
-          src="/favicon.png"   
-          width={40}
-          height={40}
-          alt="Profile"
-          className="rounded-full border-2 border-purple-400 shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)] bg-[#f1f3f8]"
-        />
+        <ProfileMenu profileImage={myImg} />
       </div>
     </nav>
   );

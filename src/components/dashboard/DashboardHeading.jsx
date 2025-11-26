@@ -8,7 +8,7 @@ const DashboardHeading = () => {
         <p className="text-xs uppercase tracking-[0.3em] text-gray-400">dashboard</p>
         <h1 className="text-3xl font-black text-gray-900">Dashboard</h1>
       </div>
-      <div className={`flex items-center gap-3 px-4 py-3 ${neoCard}`}>
+      <div className={`flex items-center gap-3 px-4 py-3 ${neoCard} cursor-pointer`}>
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-500">
           <CiCalendarDate size={24} />
         </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FaStar } from "react-icons/fa";
+import { neoCard, neoRaised } from "../dashboard/neoStyles";
 
 const ProductGridCard = ({
   image = "/watch.svg",
@@ -13,7 +14,7 @@ const ProductGridCard = ({
   sold,
 }) => {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white/80 p-4 shadow-sm flex flex-col gap-3">
+    <div className={`rounded-2xl p-4 flex flex-col gap-3 ${neoCard}`}>
       <div className="flex items-center justify-between text-xs text-slate-500">
         <span className="font-semibold">{sku}</span>
         <span className="flex items-center gap-2 text-slate-600">
@@ -22,7 +23,7 @@ const ProductGridCard = ({
         </span>
       </div>
       <div className="flex items-center gap-4">
-        <div className="flex h-24 w-20 items-center justify-center rounded-xl border border-slate-200 bg-white">
+        <div className={`flex h-24 w-20 items-center justify-center rounded-xl ${neoRaised}`}>
           <Image
             src={image}
             alt={name}

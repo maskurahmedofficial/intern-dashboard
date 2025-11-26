@@ -16,7 +16,7 @@ const VisitsBySource = () => {
         <p className="text-xs uppercase tracking-wide text-gray-400">
           Visits by Source
         </p>
-        <div className={`p-2 rounded-full ${neoRaised}`}>
+        <div className={`p-2 rounded-full cursor-pointer ${neoRaised}`}>
           <FiMoreVertical className="text-gray-500" />
         </div>
       </div>

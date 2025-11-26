@@ -55,7 +55,7 @@ const BestSellers = () => {
     <div className={`${neoCard} p-5`}>
       <div className="flex items-center justify-between">
         <p className="text-xs uppercase tracking-wide text-gray-400">Best Sellers</p>
-        <div className={`p-2 rounded-full ${neoRaised}`}>
+        <div className={`p-2 rounded-full cursor-pointer ${neoRaised}`}>
           <FiMoreVertical className="text-gray-500" />
         </div>
       </div>

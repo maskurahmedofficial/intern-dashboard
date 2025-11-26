@@ -122,7 +122,7 @@ const SalesPerformance = () => {
                   type="button"
                   onClick={() => setActiveStatus(option.key)}
                   aria-pressed={isActive}
-                  className={`flex items-center gap-2 rounded-full px-3 py-1 transition text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 ${
+                  className={`flex items-center gap-2 rounded-full px-3 py-1 transition text-sm cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 ${
                     isActive
                       ? `${neoInset} text-gray-800`
                       : `${neoRaised} text-gray-600 hover:shadow-[8px_8px_18px_rgba(200,205,217,0.55),-8px_-8px_18px_rgba(255,255,255,0.96)]`
@@ -136,11 +136,11 @@ const SalesPerformance = () => {
           </div>
         </div>
         <div className="flex items-center gap-3 text-sm text-gray-500">
-          <button className={`rounded-full px-3 py-1 ${neoRaised}`}>Today&apos;s</button>
-          <button className={`rounded-full px-3 py-1 font-medium text-indigo-600 ${neoInset}`}>
+          <button className={`rounded-full px-3 py-1 ${neoRaised} cursor-pointer`}>Today&apos;s</button>
+          <button className={`rounded-full px-3 py-1 font-medium text-indigo-600 ${neoInset} cursor-pointer`}>
             Monthly
           </button>
-          <div className={`p-2 rounded-full ${neoRaised}`}>
+          <div className={`p-2 rounded-full cursor-pointer ${neoRaised}`}>
             <FiMoreVertical />
           </div>
         </div>
