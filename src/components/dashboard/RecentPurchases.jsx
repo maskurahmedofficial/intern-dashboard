@@ -110,7 +110,7 @@ const RecentPurchases = () => {
                   </span>
                 </td>
                 <td className="py-3 pr-6 font-semibold">{row.amount}</td>
-                <td className="py-3 text-right text-gray-400">
+                <td className="py-3 text-right text-gray-400 pr-4">
                   <div className={`inline-flex p-2 rounded-full cursor-pointer ${neoRaised}`}>
                     <FiMoreVertical />
                   </div>
