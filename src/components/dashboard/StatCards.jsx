@@ -1,5 +1,6 @@
 import { FiTrendingUp } from "react-icons/fi";
 import { BsBagCheck, BsCart2, BsCurrencyDollar, BsClock } from "react-icons/bs";
+import { neoCard, neoRaised } from "./neoStyles";
 
 const metricCards = [
   {
@@ -46,7 +47,7 @@ const StatCards = () => {
       {metricCards.map((card) => (
         <div
           key={card.title}
-          className="rounded-2xl bg-white p-5 shadow-sm border border-slate-100 flex justify-between"
+          className={`${neoCard} p-5 flex justify-between`}
         >
           <div className="space-y-1">
             <p className="text-xs uppercase tracking-wide text-gray-400">
@@ -60,7 +61,7 @@ const StatCards = () => {
               <FiTrendingUp />
               {card.change}
             </div>
-            <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${card.iconBg}`}>
+            <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${neoRaised}`}>
               {card.icon}
             </div>
           </div>

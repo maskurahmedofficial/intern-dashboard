@@ -1,5 +1,6 @@
 import { FiMoreVertical } from "react-icons/fi";
 import LegendDot from "./LegendDot";
+import { neoCard, neoRaised } from "./neoStyles";
 
 const RevenueWaves = () => {
   const waves = [
@@ -14,7 +15,7 @@ const RevenueWaves = () => {
   ];
 
   return (
-    <div className="relative mt-6 h-44 overflow-hidden rounded-2xl bg-gradient-to-br from-slate-50 to-white">
+    <div className="relative mt-6 h-44 overflow-hidden rounded-2xl bg-[#f1f3f8] shadow-[inset_8px_8px_18px_rgba(200,205,217,0.55),inset_-8px_-8px_18px_rgba(255,255,255,0.96)]">
       {waves.map((wave, idx) => (
         <div
           key={idx}
@@ -31,10 +32,12 @@ const RevenueWaves = () => {
 
 const TotalRevenue = () => {
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
+    <div className={`${neoCard} p-5`}>
       <div className="flex items-center justify-between">
         <p className="text-xs uppercase tracking-wide text-gray-400">Total Revenue</p>
-        <FiMoreVertical className="text-gray-500" />
+        <div className={`p-2 rounded-full ${neoRaised}`}>
+          <FiMoreVertical className="text-gray-500" />
+        </div>
       </div>
       <RevenueWaves />
       <div className="mt-4 space-y-2 text-xs text-gray-600">

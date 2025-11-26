@@ -7,7 +7,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="w-full inset-shadow-sm inset-shadow-indigo-500/50 px-6 py-4 flex items-center justify-between bg-white shadow-sm">
+    <nav className="w-full px-6 py-3 flex items-center justify-between bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)]">
       {/* Left Section */}
       <div className="flex items-center gap-6">
 
@@ -16,7 +16,7 @@ export default function Header() {
           <input
             type="text"
             placeholder="Search"
-            className="w-full rounded-xl bg-gray-100 pl-10 pr-4 py-2 text-sm outline-none"
+            className="w-full rounded-xl bg-[#f1f3f8] pl-10 pr-4 py-2 text-sm outline-none border border-transparent shadow-[inset_6px_6px_14px_rgba(200,205,217,0.65),inset_-6px_-6px_14px_rgba(255,255,255,0.95)]"
           />
           <FiSearch className="absolute left-3 top-2.5 text-gray-400" size={18} />
         </div>
@@ -35,14 +35,14 @@ export default function Header() {
       <div className="flex items-center gap-6">
 
         {/* Chat Icon */}
-        <div className="relative cursor-pointer">
-          <FiMessageCircle size={24} className="text-gray-600" />
+        <div className="relative cursor-pointer p-2 rounded-full bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)]">
+          <FiMessageCircle size={20} className="text-gray-600" />
           <span className="absolute -top-1 -right-1 w-2 h-2 bg-pink-400 rounded-full"></span>
         </div>
 
         {/* Notification Icon */}
-        <div className="relative cursor-pointer">
-          <FiBell size={24} className="text-gray-600" />
+        <div className="relative cursor-pointer p-2 rounded-full bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)]">
+          <FiBell size={20} className="text-gray-600" />
           <span className="absolute -top-1 -right-1 w-2 h-2 bg-pink-400 rounded-full"></span>
         </div>
 
@@ -51,7 +51,7 @@ export default function Header() {
           width={40}
           height={40}
           alt="Profile"
-          className="rounded-full border-2 border-purple-400"
+          className="rounded-full border-2 border-purple-400 shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)] bg-[#f1f3f8]"
         />
       </div>
     </nav>

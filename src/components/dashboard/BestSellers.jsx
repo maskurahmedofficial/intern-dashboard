@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FiMoreVertical } from "react-icons/fi";
+import { neoCard, neoRaised } from "./neoStyles";
 
 const avatarPaths = [
   "/avatar/Avatar1.png",
@@ -51,10 +52,12 @@ const bestSellers = [
 
 const BestSellers = () => {
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
+    <div className={`${neoCard} p-5`}>
       <div className="flex items-center justify-between">
         <p className="text-xs uppercase tracking-wide text-gray-400">Best Sellers</p>
-        <FiMoreVertical className="text-gray-500" />
+        <div className={`p-2 rounded-full ${neoRaised}`}>
+          <FiMoreVertical className="text-gray-500" />
+        </div>
       </div>
 
       <div className="mt-4 space-y-4">
@@ -66,7 +69,7 @@ const BestSellers = () => {
                 alt={seller.name}
                 width={40}
                 height={40}
-                className="h-10 w-10 rounded-full border border-slate-200 shadow-sm object-cover bg-slate-100"
+                className={`h-10 w-10 rounded-full object-cover border border-transparent ${neoRaised}`}
               />
               <div>
                 <p className="text-sm font-semibold text-gray-800">{seller.name}</p>

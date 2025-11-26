@@ -1,4 +1,5 @@
 import { FiMoreVertical } from "react-icons/fi";
+import { neoCard, neoRaised } from "./neoStyles";
 
 const MarketBars = () => {
   const bars = [46, 42, 52, 44, 60, 64, 70];
@@ -7,7 +8,7 @@ const MarketBars = () => {
       {bars.map((h, idx) => (
         <div
           key={idx}
-          className={`w-6 rounded-full bg-gradient-to-t ${
+          className={`w-6 rounded-full bg-gradient-to ${
             idx >= 5 ? "from-indigo-500 to-indigo-300" : "from-slate-200 to-slate-100"
           }`}
           style={{ height: `${h}%` }}
@@ -19,12 +20,14 @@ const MarketBars = () => {
 
 const MarketOverview = () => {
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
+    <div className={`${neoCard} p-5`}>
       <div className="flex items-center justify-between">
         <p className="text-xs uppercase tracking-wide text-gray-400">
           Market Overview
         </p>
-        <FiMoreVertical className="text-gray-500" />
+        <div className={`p-2 rounded-full ${neoRaised}`}>
+          <FiMoreVertical className="text-gray-500" />
+        </div>
       </div>
       <MarketBars />
       <div className="mt-4 flex justify-between text-xs text-gray-500 px-1">

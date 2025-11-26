@@ -1,4 +1,5 @@
 import { FiMoreVertical } from "react-icons/fi";
+import { neoCard, neoRaised } from "./neoStyles";
 
 const purchases = [
   {
@@ -68,10 +69,12 @@ const purchases = [
 
 const RecentPurchases = () => {
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-sm border border-slate-100">
+    <div className={`${neoCard} p-5`}>
       <div className="flex items-center justify-between">
         <p className="text-xs uppercase tracking-wide text-gray-400">Recent Purchases</p>
-        <FiMoreVertical className="text-gray-500" />
+        <div className={`p-2 rounded-full ${neoRaised}`}>
+          <FiMoreVertical className="text-gray-500" />
+        </div>
       </div>
 
       <div className="mt-4 overflow-x-auto">
@@ -101,14 +104,16 @@ const RecentPurchases = () => {
                 <td className="py-3 pr-6 text-gray-500">{row.date}</td>
                 <td className="py-3 pr-6 text-gray-500">{row.customer}</td>
                 <td className="py-3 pr-6">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700">
+                  <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold text-gray-700 ${neoRaised}`}>
                     <span className={`h-2 w-2 rounded-full ${row.statusColor}`} />
                     {row.status}
                   </span>
                 </td>
                 <td className="py-3 pr-6 font-semibold">{row.amount}</td>
                 <td className="py-3 text-right text-gray-400">
-                  <FiMoreVertical />
+                  <div className={`inline-flex p-2 rounded-full ${neoRaised}`}>
+                    <FiMoreVertical />
+                  </div>
                 </td>
               </tr>
             ))}
