@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { FiChevronDown, FiFilter, FiMoreVertical, FiCalendar } from "react-icons/fi";
 import { neoCard, neoRaised } from "../dashboard/neoStyles";
 
@@ -36,11 +37,35 @@ const statusOptions = ["all", "Delivered", "Pending", "Canceled"];
 const OrdersList = () => {
   const [statusFilter, setStatusFilter] = useState("all");
   const [openActionId, setOpenActionId] = useState(null);
+  const [page, setPage] = useState(1);
+  const itemsPerPage = 10;
+  const router = useRouter();
 
-  const filteredOrders =
-    statusFilter === "all"
-      ? orders
-      : orders.filter((order) => order.status === statusFilter);
+  useEffect(() => {
+    setPage(1);
+  }, [statusFilter]);
+
+  const filteredOrders = useMemo(
+    () =>
+      statusFilter === "all"
+        ? orders
+        : orders.filter((order) => order.status === statusFilter),
+    [statusFilter]
+  );
+
+  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / itemsPerPage));
+
+  const pagedOrders = useMemo(() => {
+    const start = (page - 1) * itemsPerPage;
+    return filteredOrders.slice(start, start + itemsPerPage);
+  }, [filteredOrders, page]);
+
+  const pageNumbers = Array.from({ length: totalPages }, (_, idx) => idx + 1);
+
+  const goToPage = (num) => {
+    setPage(Math.min(Math.max(num, 1), totalPages));
+    setOpenActionId(null);
+  };
 
   return (
     <section className="space-y-5 text-gray-800">
@@ -110,14 +135,22 @@ const OrdersList = () => {
         </div>
 
         <div className="divide-y divide-slate-200">
-          {filteredOrders.map((order) => (
+          {pagedOrders.map((order, idx) => {
+            const linkId = `${order.id.replace("#", "")}-${(page - 1) * itemsPerPage + idx + 1}`;
+            const rowId = `${order.id}-${order.customer}-${idx}`;
+            return (
             <div
-              key={`${order.customer}-${order.payment}-${order.total}`}
-              className="relative grid items-center px-4 py-3 text-sm text-gray-700 hover:bg-white/50 transition"
+              key={rowId}
+              className="relative grid items-center px-4 py-3 text-sm text-gray-700 hover:bg-white/50 transition cursor-pointer"
               style={{ gridTemplateColumns: columnsTemplate }}
+              onClick={() => router.push(`/orders/${linkId}`)}
             >
               <div className="flex items-center gap-2">
-                <input type="checkbox" className="accent-indigo-500 cursor-pointer" />
+                <input
+                  type="checkbox"
+                  className="accent-indigo-500 cursor-pointer"
+                  onClick={(e) => e.stopPropagation()}
+                />
                 <span className="font-semibold text-gray-900">{order.id}</span>
               </div>
               <div className="flex items-center gap-3">
@@ -139,13 +172,15 @@ const OrdersList = () => {
               <div className="font-semibold text-gray-900">{order.total}</div>
               <div className="flex justify-end">
                 <button
-                  onClick={() => setOpenActionId(openActionId === order.id ? null : order.id)}
+                  onClick={() => setOpenActionId(openActionId === rowId ? null : rowId)}
                   className="p-2 rounded-full cursor-pointer hover:bg-slate-100"
                   aria-label="Open actions"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClickCapture={(e) => e.stopPropagation()}
                 >
                   <FiMoreVertical className="text-gray-500" />
                 </button>
-                {openActionId === order.id && (
+                {openActionId === rowId && (
                   <div className={`absolute right-3 top-12 w-32 ${neoCard} p-2 text-sm text-gray-700 z-10`}>
                     {["View details", "Pending", "Completed", "Cancel"].map((item) => (
                       <button
@@ -161,25 +196,31 @@ const OrdersList = () => {
                 )}
               </div>
             </div>
-          ))}
+          );
+          })}
         </div>
 
         <div className="flex items-center justify-between px-4 py-3 text-sm text-gray-600">
           <div className="flex items-center gap-2">
-            {["1", "2", "3", "4", "5"].map((page) => (
+            {pageNumbers.map((num) => (
               <button
-                key={page}
+                key={num}
+                onClick={() => goToPage(num)}
                 className={`h-9 w-9 rounded-xl font-semibold cursor-pointer ${
-                  page === "1"
+                  num === page
                     ? `${neoRaised} text-indigo-600`
                     : `${neoRaised} text-gray-700 hover:shadow-[8px_8px_18px_rgba(200,205,217,0.55),-8px_-8px_18px_rgba(255,255,255,0.96)]`
                 }`}
               >
-                {page}
+                {num}
               </button>
             ))}
           </div>
-          <button className={`h-9 px-4 rounded-xl font-semibold text-gray-500 ${neoRaised} cursor-pointer`}>
+          <button
+            onClick={() => goToPage(page + 1)}
+            disabled={page === totalPages}
+            className={`h-9 px-4 rounded-xl font-semibold text-gray-500 ${neoRaised} cursor-pointer disabled:opacity-50`}
+          >
             Next →
           </button>
         </div>

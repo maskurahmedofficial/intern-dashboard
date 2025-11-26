@@ -1,9 +1,5 @@
-import Header from "@/components/header/Header";
-export default function Home() {
-  return (
-   <main className="min-h-screen flex bg-gray-100">
+import { redirect } from "next/navigation";
 
-    page content
-   </main>
-  );
+export default function Home() {
+  redirect("/dashboard");
 }
