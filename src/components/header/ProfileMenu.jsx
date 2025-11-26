@@ -6,8 +6,8 @@ import { neoCard, neoInset, neoRaised } from "../dashboard/neoStyles";
 
 const ProfileMenu = ({
   profileImage,
-  name = "Masku Morris",
-  email = "masku@example.com",
+  name = "Maskur Ahmed",
+  email = "maskur@example.com",
 }) => {
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
