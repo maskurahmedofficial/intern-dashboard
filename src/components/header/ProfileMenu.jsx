@@ -84,6 +84,7 @@ const ProfileMenu = ({
               Sign out
             </button>
           </div>
+          
         </div>
       )}
     </div>
