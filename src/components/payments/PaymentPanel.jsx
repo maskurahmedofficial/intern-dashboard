@@ -169,7 +169,7 @@ const PaymentPanel = () => {
               <select
                 value={payoutBank}
                 onChange={(e) => setPayoutBank(e.target.value)}
-                className={`w-full appearance-none rounded-xl px-3 py-2 pr-8 text-sm bg-transparent ${neoInset} outline-none`}
+                className={`w-full appearance-none rounded-xl px-3 py-2 pr-8 text-sm bg-transparent ${neoInset} outline-none cursor-pointer`}
               >
                 {bankOptions.map((bank) => (
                   <option key={bank}>{bank}</option>
