@@ -1,11 +1,9 @@
-import React from 'react'
+"use client";
 
-const page = () => {
-  return (
-    <div>
-      transaction
-    </div>
-  )
-}
+import TransactionsPanel from "@/components/transactions/TransactionsPanel";
 
-export default page
+const TransactionsPage = () => {
+  return <TransactionsPanel />;
+};
+
+export default TransactionsPage;
