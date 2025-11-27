@@ -87,7 +87,6 @@ const ProfileMenu = ({
         </div>
       )}
     </div>
-    
   );
 };
 
