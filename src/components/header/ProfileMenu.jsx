@@ -80,11 +80,9 @@ const ProfileMenu = ({
             <button className={`w-full text-left px-3 py-2 rounded-xl ${neoRaised}`}>
               Settings
             </button>
-            
             <button className={`w-full text-left px-3 py-2 rounded-xl text-rose-600 ${neoInset}`}>
               Sign out
             </button>
-
           </div>
         </div>
       )}
