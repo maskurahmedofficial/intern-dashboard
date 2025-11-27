@@ -1,11 +1,9 @@
-import React from 'react'
+"use client";
 
-const page = () => {
-  return (
-    <div>
-      clients page
-    </div>
-  )
-}
+import ClientsPanel from "@/components/clients/ClientsPanel";
 
-export default page
+const ClientsPage = () => {
+  return <ClientsPanel />;
+};
+
+export default ClientsPage;
