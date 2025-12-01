@@ -7,9 +7,24 @@ import { neoCard, neoRaised } from "../dashboard/neoStyles";
 import avatar from "../../../public/avatar/Avatar1.png";
 
 const messages = [
-  { id: 1, sender: "Jenny Wilson", preview: "Can you check the invoice?", time: "2m ago" },
-  { id: 2, sender: "Cameron", preview: "Meeting moved to 3pm.", time: "15m ago" },
-  { id: 3, sender: "Leslie", preview: "Product photos updated.", time: "1h ago" },
+  {
+    id: 1,
+    sender: "Jenny Wilson",
+    preview: "Can you check the invoice?",
+    time: "2m ago",
+  },
+  {
+    id: 2,
+    sender: "Cameron",
+    preview: "Meeting moved to 3pm.",
+    time: "15m ago",
+  },
+  {
+    id: 3,
+    sender: "Leslie",
+    preview: "Product photos updated.",
+    time: "1h ago",
+  },
 ];
 
 const MessageMenu = () => {
@@ -66,7 +81,7 @@ const MessageMenu = () => {
             {messages.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 rounded-xl px-3 py-2 bg-[#f1f3f8] shadow-[inset_4px_4px_10px_rgba(200,205,217,0.65),inset_-4px_-4px_10px_rgba(255,255,255,0.95)]"
+                className="flex items-center gap-3 rounded-xl px-3 py-2 bg-white"
               >
                 <Image
                   src={avatar}
@@ -77,7 +92,9 @@ const MessageMenu = () => {
                 />
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold truncate">{item.sender}</p>
-                  <p className="text-xs text-gray-500 truncate">{item.preview}</p>
+                  <p className="text-xs text-gray-500 truncate">
+                    {item.preview}
+                  </p>
                 </div>
                 <span className="text-xs text-gray-400">{item.time}</span>
               </div>

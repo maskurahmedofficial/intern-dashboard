@@ -51,7 +51,7 @@ const ProfileMenu = ({
           width={40}
           height={40}
           alt="Profile"
-          className="rounded-full border-2 border-purple-400 bg-[#f1f3f8]"
+          className="rounded-full border-2 border-purple-400 bg-white"
         />
       </button>
 
@@ -66,7 +66,7 @@ const ProfileMenu = ({
               width={48}
               height={48}
               alt="Profile"
-              className="rounded-full border-2 border-purple-400 bg-[#f1f3f8]"
+              className="rounded-full border-2 border-purple-400 bg-white"
             />
             <div>
               <p className="text-sm font-semibold text-gray-800">{name}</p>
@@ -74,16 +74,22 @@ const ProfileMenu = ({
             </div>
           </div>
           <div className="mt-4 space-y-2 text-sm text-gray-700">
-            <button className={`w-full text-left px-3 py-2 rounded-xl ${neoRaised}`}>
+            <button
+              className={`w-full text-left px-3 py-2 rounded-xl ${neoRaised}`}
+            >
               View profile
             </button>
-            <button className={`w-full text-left px-3 py-2 rounded-xl ${neoRaised}`}>
+            <button
+              className={`w-full text-left px-3 py-2 rounded-xl ${neoRaised}`}
+            >
               Settings
             </button>
-            <button className={`w-full text-left px-3 py-2 rounded-xl text-rose-600 ${neoInset}`}>
+            <button
+              className={`w-full text-left px-3 py-2 rounded-xl text-rose-600 ${neoInset}`}
+            >
               Sign out
             </button>
-          </div>      
+          </div>
         </div>
       )}
     </div>

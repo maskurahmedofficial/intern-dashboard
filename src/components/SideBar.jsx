@@ -22,31 +22,31 @@ export default function Sidebar() {
     {
       id: "products",
       label: "Products",
-      href: "/products",        // ← FIXED
+      href: "/products", // ← FIXED
       icon: <MdProductionQuantityLimits size={18} />,
     },
     {
       id: "orders",
       label: "Orders",
-      href: "/orders",          // ← FIXED
+      href: "/orders", // ← FIXED
       icon: <CiDeliveryTruck size={18} />,
     },
     {
       id: "payments",
       label: "Payments",
-      href: "/payments",        // ← FIXED
+      href: "/payments", // ← FIXED
       icon: <MdPayment />,
     },
     {
       id: "transactions",
       label: "Transactions",
-      href: "/transactions",    // ← FIXED
+      href: "/transactions", // ← FIXED
       icon: <GrTransaction />,
     },
     {
       id: "clients",
       label: "Clients",
-      href: "/clients",         // ← FIXED
+      href: "/clients", // ← FIXED
       icon: <IoPersonSharp />,
     },
   ];
@@ -60,12 +60,12 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="h-full md:h-screen w-full md:w-[260px] bg-[#f1f3f8] p-5 flex flex-col shadow-[10px_10px_30px_rgba(209,213,223,0.9),-10px_-10px_30px_rgba(255,255,255,0.9)] overflow-y-auto">
+    <aside className="h-full md:h-screen w-full md:w-[260px] bg-white p-5 flex flex-col overflow-y-auto">
       {/* Logo */}
       <div className="flex items-center gap-3 mb-8">
         <img
           src="/favicon.png"
-          className="w-10 h-10 rounded-xl object-contain shadow-[5px_5px_12px_rgba(189,195,211,0.6),-5px_-5px_12px_rgba(255,255,255,0.9)]"
+          className="w-10 h-10 rounded-xl object-contain"
         />
         <h1 className="font-semibold text-xl text-gray-700">Frox</h1>
       </div>
@@ -80,8 +80,8 @@ export default function Sidebar() {
             className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl transition cursor-pointer
               ${
                 active === item.id
-                  ? "bg-white text-indigo-600 font-semibold shadow-[inset_6px_6px_14px_rgba(200,205,217,0.9),inset_-6px_-6px_14px_rgba(255,255,255,0.9)]"
-                  : "text-gray-600 hover:shadow-[6px_6px_14px_rgba(200,205,217,0.5),-6px_-6px_14px_rgba(255,255,255,0.9)] bg-[#f1f3f8]"
+                  ? "bg-white text-indigo-600 font-semibold"
+                  : "text-gray-600 bg-white"
               }`}
           >
             {item.icon}
@@ -100,7 +100,7 @@ export default function Sidebar() {
           {categories.map((cat) => (
             <div
               key={cat.label}
-              className="flex justify-between items-center text-gray-700 px-3 py-2 rounded-xl bg-[#f1f3f8] shadow-[inset_4px_4px_10px_rgba(200,205,217,0.8),inset_-4px_-4px_10px_rgba(255,255,255,0.9)]"
+              className="flex justify-between items-center text-gray-700 px-3 py-2 rounded-xl bg-white"
             >
               {cat.label}
               <span
@@ -113,7 +113,13 @@ export default function Sidebar() {
         </div>
 
         <button className="flex items-center gap-2 text-indigo-600 mt-3 text-sm hover:underline cursor-pointer">
-          <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
             <path d="M8 1v14M1 8h14" />
           </svg>
           Add Category
@@ -131,7 +137,7 @@ export default function Sidebar() {
             <img
               key={i}
               src="/favicon.png"
-              className="w-9 h-9 rounded-full border shadow-[4px_4px_10px_rgba(189,195,211,0.7),-4px_-4px_10px_rgba(255,255,255,0.9)] bg-[#f1f3f8]"
+              className="w-9 h-9 rounded-full border bg-white"
             />
           ))}
         </div>

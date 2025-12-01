@@ -13,7 +13,8 @@ export default function Header({ onToggleSidebar }) {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  const toggleTheme = () =>
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
 
   return (
     <nav className="relative w-full px-4 sm:px-6 py-3 flex items-center justify-between bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)] ">
@@ -23,7 +24,7 @@ export default function Header({ onToggleSidebar }) {
           type="button"
           onClick={onToggleSidebar}
           aria-label="Toggle sidebar"
-          className="flex items-center justify-center h-10 w-10 rounded-full bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)] cursor-pointer"
+          className="flex items-center justify-center h-10 w-10 rounded-full bg-white cursor-pointer"
         >
           <FiMenu className="text-gray-700" size={18} />
         </button>
@@ -34,9 +35,12 @@ export default function Header({ onToggleSidebar }) {
             <input
               type="text"
               placeholder="Search"
-              className="w-full rounded-xl bg-[#f1f3f8] pl-10 pr-4 py-2 text-sm outline-none border border-transparent shadow-[inset_6px_6px_14px_rgba(200,205,217,0.65),inset_-6px_-6px_14px_rgba(255,255,255,0.95)]"
+              className="w-full rounded-xl bg-white pl-10 pr-4 py-2 text-sm outline-none border border-transparent"
             />
-            <FiSearch className="absolute left-3 top-2.5 text-gray-400" size={18} />
+            <FiSearch
+              className="absolute left-3 top-2.5 text-gray-400"
+              size={18}
+            />
           </div>
 
           {/* Browse Dropdown */}
@@ -53,17 +57,25 @@ export default function Header({ onToggleSidebar }) {
           type="button"
           onClick={toggleTheme}
           aria-label="Toggle dark mode"
-          className="flex items-center gap-2 px-2 py-1 rounded-full bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)] cursor-pointer text-sm dark:bg-[#111827]"
+          className="flex items-center gap-2 px-2 py-1 rounded-full bg-white cursor-pointer text-sm dark:bg-white"
         >
-          <FiMoon className={`text-gray-400 ${theme === "dark" ? "opacity-100" : "opacity-60"}`} />
-          <div className="relative h-6 w-12 rounded-full bg-slate-200 dark:bg-slate-700">
+          <FiMoon
+            className={`text-gray-400 ${
+              theme === "dark" ? "opacity-100" : "opacity-60"
+            }`}
+          />
+          <div className="relative h-6 w-12 rounded-full bg-slate-200 dark:bg-white">
             <span
               className={`absolute top-1/2 -translate-y-1/2 h-4 w-4 rounded-full bg-indigo-500 transition-transform ${
                 theme === "dark" ? "translate-x-6" : "translate-x-0"
               }`}
             />
           </div>
-          <FiSun className={`text-amber-500 ${theme === "light" ? "opacity-100" : "opacity-60"}`} />
+          <FiSun
+            className={`text-amber-500 ${
+              theme === "light" ? "opacity-100" : "opacity-60"
+            }`}
+          />
         </button>
 
         <MessageMenu />

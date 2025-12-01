@@ -17,7 +17,7 @@ const ProductGridCard = ({
   const router = useRouter();
   return (
     <div
-      className={`rounded-2xl p-4 flex flex-col gap-3 ${neoCard} cursor-pointer transition hover:shadow-[12px_12px_24px_rgba(15,23,42,0.08)]`}
+      className={`rounded-2xl p-4 flex flex-col gap-3 ${neoCard} cursor-pointer transition`}
       onClick={() => router.push(`/products/${sku}`)}
     >
       <div className="flex items-center justify-between text-xs text-slate-500">
@@ -28,7 +28,9 @@ const ProductGridCard = ({
         </span>
       </div>
       <div className="flex items-center gap-4">
-        <div className={`flex h-24 w-20 items-center justify-center rounded-xl ${neoRaised}`}>
+        <div
+          className={`flex h-24 w-20 items-center justify-center rounded-xl ${neoRaised}`}
+        >
           <Image
             src={image}
             alt={name}
@@ -46,7 +48,11 @@ const ProductGridCard = ({
       <div className="flex items-center justify-between text-xs text-gray-600">
         <div className="flex items-center gap-1 text-amber-400">
           {[...Array(5)].map((_, idx) => (
-            <FaStar key={idx} size={13} className={idx < rating ? "" : "text-slate-200"} />
+            <FaStar
+              key={idx}
+              size={13}
+              className={idx < rating ? "" : "text-slate-200"}
+            />
           ))}
         </div>
         <p className="font-semibold text-gray-800">

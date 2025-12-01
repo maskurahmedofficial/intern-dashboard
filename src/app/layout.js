@@ -20,7 +20,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="bg-[#f1f3f8] text-gray-700">
+      <body className="bg-white text-gray-700">
         <AppShell>{children}</AppShell>
       </body>
     </html>

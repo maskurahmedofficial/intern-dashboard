@@ -53,7 +53,9 @@ const ProductsPage = () => {
         </div>
       )}
 
-      <div className={`flex items-center justify-between px-4 py-3 rounded-2xl ${neoCard}`}>
+      <div
+        className={`flex items-center justify-between px-4 py-3 rounded-2xl ${neoCard}`}
+      >
         <div className="flex items-center gap-2 text-sm text-gray-500">
           <span>Page</span>
           <strong className="text-gray-900">{page}</strong>
@@ -67,7 +69,7 @@ const ProductsPage = () => {
               className={`h-9 w-9 rounded-xl text-sm font-semibold transition cursor-pointer ${
                 num === page
                   ? `${neoInset} text-indigo-600`
-                  : `${neoRaised} text-gray-700 hover:shadow-[8px_8px_18px_rgba(200,205,217,0.55),-8px_-8px_18px_rgba(255,255,255,0.96)]`
+                  : `${neoRaised} text-gray-700`
               }`}
             >
               {num}

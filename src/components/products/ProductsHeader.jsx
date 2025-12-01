@@ -31,7 +31,9 @@ const ProductsHeader = ({ viewMode, onChangeView }) => {
               key={btn.id}
               onClick={() => onChangeView(btn.id)}
               className={`flex items-center gap-2 px-4 py-2 text-sm font-medium transition cursor-pointer ${
-                active ? `${neoInset} text-indigo-600` : `${neoRaised} text-slate-600 hover:shadow-[8px_8px_18px_rgba(200,205,217,0.55),-8px_-8px_18px_rgba(255,255,255,0.96)]`
+                active
+                  ? `${neoInset} text-indigo-600`
+                  : `${neoRaised} text-slate-600`
               }`}
             >
               {btn.icon}
