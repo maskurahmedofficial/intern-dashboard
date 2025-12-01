@@ -16,7 +16,7 @@ export default function Header({ onToggleSidebar }) {
   const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
 
   return (
-    <nav className="relative w-full px-4 sm:px-6 py-3 flex items-center justify-between bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)] dark:bg-[#0f172a]">
+    <nav className="relative w-full px-4 sm:px-6 py-3 flex items-center justify-between bg-[#f1f3f8] shadow-[6px_6px_14px_rgba(200,205,217,0.55),-6px_-6px_14px_rgba(255,255,255,0.95)] ">
       {/* Left Section */}
       <div className="flex items-center gap-4">
         <button
