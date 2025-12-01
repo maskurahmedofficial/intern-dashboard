@@ -9,7 +9,7 @@ import TotalRevenue from "@/components/dashboard/TotalRevenue";
 
 const DashboardPage = () => {
   return (
-    <section className="space-y-6 text-gray-800">
+    <section className="space-y-6 text-gray-800 bg-white min-h-screen">
       <DashboardHeading />
       <StatCards />
 

@@ -3,8 +3,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { neoRaised } from "../dashboard/neoStyles";
 
-const columnsTemplate =
-  "110px 2fr 120px 110px 130px 90px 120px 120px 40px";
+const columnsTemplate = "110px 2fr 120px 110px 130px 90px 120px 120px 40px";
 
 const ProductItem = ({
   image = "/watch.svg",
@@ -21,11 +20,13 @@ const ProductItem = ({
 
   return (
     <div
-      className={`grid items-center gap-3 rounded-2xl px-4 py-3 ${neoRaised} cursor-pointer transition hover:shadow-[10px_10px_20px_rgba(15,23,42,0.1)]`}
+      className={`grid items-center gap-3 rounded-2xl px-4 py-3 ${neoRaised} cursor-pointer transition`}
       style={{ gridTemplateColumns: columnsTemplate }}
       onClick={() => router.push(`/products/${sku}`)}
     >
-      <div className={`flex h-20 w-16 items-center justify-center rounded-xl ${neoRaised}`}>
+      <div
+        className={`flex h-20 w-16 items-center justify-center rounded-xl ${neoRaised}`}
+      >
         <Image
           src={image}
           alt={name}
@@ -52,7 +53,11 @@ const ProductItem = ({
 
       <div className="flex items-center gap-1 text-amber-400">
         {[...Array(5)].map((_, idx) => (
-          <FaStar key={idx} size={14} className={idx < rating ? "" : "text-slate-200"} />
+          <FaStar
+            key={idx}
+            size={14}
+            className={idx < rating ? "" : "text-slate-200"}
+          />
         ))}
       </div>
 

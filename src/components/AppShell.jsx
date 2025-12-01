@@ -10,7 +10,7 @@ const AppShell = ({ children }) => {
   return (
     <div className="md:flex">
       <div
-        className={`fixed left-0 top-0 h-screen w-[260px] bg-[#f1f3f8] transition-transform duration-300 z-30 ${
+        className={`fixed left-0 top-0 h-screen w-[260px] bg-white transition-transform duration-300 z-30 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -30,7 +30,7 @@ const AppShell = ({ children }) => {
         }`}
       >
         <div
-          className={`h-[50px] fixed top-0 right-0 bg-[#f1f3f8] z-20 shadow-[6px_6px_16px_rgba(200,205,217,0.6),-6px_-6px_16px_rgba(255,255,255,0.96)] transition-all duration-300 ${
+          className={`h-[50px] fixed top-0 right-0 bg-white z-20 transition-all duration-300 ${
             sidebarOpen ? "left-0 md:left-[260px]" : "left-0"
           }`}
         >

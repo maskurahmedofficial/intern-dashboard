@@ -58,14 +58,13 @@ const NotificationMenu = () => {
         >
           <div className="flex items-center justify-between mb-3 text-sm font-semibold text-gray-800">
             Notifications
-            <span className="text-xs text-indigo-500 cursor-pointer">Mark all read</span>
+            <span className="text-xs text-indigo-500 cursor-pointer">
+              Mark all read
+            </span>
           </div>
           <div className="space-y-2 text-sm text-gray-700">
             {notifications.map((item) => (
-              <div
-                key={item.id}
-                className="rounded-xl px-3 py-2 bg-[#f1f3f8] shadow-[inset_4px_4px_10px_rgba(200,205,217,0.65),inset_-4px_-4px_10px_rgba(255,255,255,0.95)]"
-              >
+              <div key={item.id} className="rounded-xl px-3 py-2 bg-white">
                 <p className="font-medium">{item.title}</p>
                 <p className="text-xs text-gray-500">{item.time}</p>
               </div>

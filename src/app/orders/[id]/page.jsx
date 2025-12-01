@@ -5,10 +5,34 @@ import { FiChevronRight, FiPrinter, FiSave, FiCalendar } from "react-icons/fi";
 import { neoCard, neoRaised, neoInset } from "@/components/dashboard/neoStyles";
 
 const products = [
-  { name: "Bose noise cancelling", price: 948.55, qty: 2, total: 630.44, image: "/avatar/Avatar1.png" },
-  { name: "Philips wireless headphone", price: 767.5, qty: 3, total: 767.5, image: "/avatar/Avatar2.png" },
-  { name: "Cumtiti smart watch", price: 396.84, qty: 1, total: 475.22, image: "/avatar/Avatar3.png" },
-  { name: "Google Pixel Buds", price: 778.35, qty: 4, total: 293.01, image: "/avatar/Avatar4.png" },
+  {
+    name: "Bose noise cancelling",
+    price: 948.55,
+    qty: 2,
+    total: 630.44,
+    image: "/avatar/Avatar1.png",
+  },
+  {
+    name: "Philips wireless headphone",
+    price: 767.5,
+    qty: 3,
+    total: 767.5,
+    image: "/avatar/Avatar2.png",
+  },
+  {
+    name: "Cumtiti smart watch",
+    price: 396.84,
+    qty: 1,
+    total: 475.22,
+    image: "/avatar/Avatar3.png",
+  },
+  {
+    name: "Google Pixel Buds",
+    price: 778.35,
+    qty: 4,
+    total: 293.01,
+    image: "/avatar/Avatar4.png",
+  },
 ];
 
 const DetailCard = ({ title, children, actionLabel }) => (
@@ -16,7 +40,9 @@ const DetailCard = ({ title, children, actionLabel }) => (
     <div className="flex items-center justify-between mb-3">
       <p className="text-sm font-semibold text-gray-800">{title}</p>
       {actionLabel ? (
-        <button className={`text-xs text-indigo-600 px-3 py-1 rounded-md ${neoRaised}`}>
+        <button
+          className={`text-xs text-indigo-600 px-3 py-1 rounded-md ${neoRaised}`}
+        >
           {actionLabel}
         </button>
       ) : null}
@@ -26,8 +52,8 @@ const DetailCard = ({ title, children, actionLabel }) => (
 );
 
 const OrderDetailsPage = async ({ params }) => {
-  const Id = await params
- const orderId = Id?.id
+  const Id = await params;
+  const orderId = Id?.id;
 
   return (
     <section className="space-y-5 text-gray-800">
@@ -38,7 +64,10 @@ const OrderDetailsPage = async ({ params }) => {
             Home
           </Link>
           <FiChevronRight size={12} />
-          <Link href="/dashboard" className="hover:text-indigo-600 cursor-pointer">
+          <Link
+            href="/dashboard"
+            className="hover:text-indigo-600 cursor-pointer"
+          >
             Dashboard
           </Link>
         </div>
@@ -47,7 +76,9 @@ const OrderDetailsPage = async ({ params }) => {
       <div className={`${neoCard} p-5 space-y-4`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold text-gray-900">Orders ID: #{orderId}</p>
+            <p className="text-sm font-semibold text-gray-900">
+              Orders ID: #{orderId}
+            </p>
             <div className="mt-1 flex items-center gap-2 text-sm text-indigo-600 cursor-pointer">
               <FiCalendar />
               Mon, Jan 28, 2022, 8:40AM
@@ -55,7 +86,9 @@ const OrderDetailsPage = async ({ params }) => {
             <p className="text-xs text-indigo-600 mt-1">Pending</p>
           </div>
           <div className="flex items-center gap-2">
-            <button className={`px-3 py-2 text-sm rounded-lg ${neoRaised}`}>Change Status</button>
+            <button className={`px-3 py-2 text-sm rounded-lg ${neoRaised}`}>
+              Change Status
+            </button>
             <button className={`px-3 py-2 text-sm rounded-lg ${neoRaised}`}>
               <FiSave className="inline-block mr-1" />
               Save
@@ -87,7 +120,9 @@ const OrderDetailsPage = async ({ params }) => {
         <div className="grid gap-3 lg:grid-cols-[1.5fr_1fr]">
           <DetailCard title="Payment info">
             <p className="text-sm text-gray-700">Master Card **** **** 6557</p>
-            <p className="text-sm text-gray-700">Business name: Fox Market LLC</p>
+            <p className="text-sm text-gray-700">
+              Business name: Fox Market LLC
+            </p>
             <p className="text-sm text-gray-700">Phone: +0985 6578 52</p>
           </DetailCard>
           <DetailCard title="Notes">
@@ -100,7 +135,9 @@ const OrderDetailsPage = async ({ params }) => {
       </div>
 
       <div className={`${neoCard}`}>
-        <div className={`px-4 py-3 text-sm font-semibold text-gray-700 ${neoRaised}`}>
+        <div
+          className={`px-4 py-3 text-sm font-semibold text-gray-700 ${neoRaised}`}
+        >
           Products
         </div>
         <div className="grid items-center px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-500 border-y border-slate-200 grid-cols-[50px_1.5fr_1fr_1fr_1fr]">
@@ -117,15 +154,20 @@ const OrderDetailsPage = async ({ params }) => {
               className="grid items-center px-4 py-3 text-sm text-gray-700 grid-cols-[50px_1.5fr_1fr_1fr_1fr]"
             >
               <div>
-                <input type="checkbox" className="accent-indigo-500 cursor-pointer" />
+                <input
+                  type="checkbox"
+                  className="accent-indigo-500 cursor-pointer"
+                />
               </div>
               <div className="flex items-center gap-3">
-                <span className="h-10 w-10 rounded-full bg-[#f1f3f8]" />
+                <span className="h-10 w-10 rounded-full bg-white" />
                 <span className="font-semibold">{product.name}</span>
               </div>
               <div>${product.price.toFixed(2)}</div>
               <div>{product.qty}</div>
-              <div className="font-semibold text-gray-900">${product.total.toFixed(2)}</div>
+              <div className="font-semibold text-gray-900">
+                ${product.total.toFixed(2)}
+              </div>
             </div>
           ))}
         </div>
@@ -150,7 +192,11 @@ const OrderDetailsPage = async ({ params }) => {
             </div>
             <div className="flex items-center justify-between">
               <span>Status:</span>
-              <span className={`px-3 py-1 rounded-full text-xs font-semibold ${neoRaised}`}>Pending</span>
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-semibold ${neoRaised}`}
+              >
+                Pending
+              </span>
             </div>
           </div>
         </div>

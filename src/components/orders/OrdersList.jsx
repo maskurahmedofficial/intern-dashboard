@@ -368,7 +368,7 @@ const OrdersList = () => {
                 className={`h-9 w-9 rounded-xl font-semibold cursor-pointer ${
                   num === page
                     ? `${neoRaised} text-indigo-600`
-                    : `${neoRaised} text-gray-700 hover:shadow-[8px_8px_18px_rgba(200,205,217,0.55),-8px_-8px_18px_rgba(255,255,255,0.96)]`
+                    : `${neoRaised} text-gray-700`
                 }`}
               >
                 {num}
